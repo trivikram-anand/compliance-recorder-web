@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try it - Compliance Recorder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="try.html" class="active">Try</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="documentation.html">Documentation</a>
+    </nav>
+
+    <h1>Try Compliance Recorder</h1>
+    <p>
+      Step 1 connects your Zoom account (once). Step 2 sends Compliance Recorder to a meeting you
+      are in.
+    </p>
+
+    <!-- Dynamic OAuth Callback Banner -->
+    <div id="oauthBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Step 1: Functional Zoom OAuth 2.0 PKCE -->
+    <section class="form-section">
+      <h2>1. Connect your Zoom account</h2>
+      <form id="connectZoomForm" novalidate>
+        <div class="form-group">
+          <label for="connectEmail">Your email</label>
+          <input
+            type="email"
+            id="connectEmail"
+            name="email"
+            placeholder="c57680497+zoom@gmail.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="connectAccessCode">Access code (from the test plan)</label>
+          <input
+            type="text"
+            id="connectAccessCode"
+            name="accessCode"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <button type="submit" id="connectZoomBtn" class="btn">Connect Zoom</button>
+        <div id="connectMessage" class="inline-error hidden" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Step 2: Dummy Form -->
+    <section class="form-section">
+      <h2>2. Send Compliance Recorder to your meeting</h2>
+      <form id="sendBotForm" novalidate>
+        <div class="form-group">
+          <label for="meetingEmail">Your email (same as step 1)</label>
+          <input
+            type="email"
+            id="meetingEmail"
+            name="meetingEmail"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="meetingAccessCode">Access code</label>
+          <input
+            type="text"
+            id="meetingAccessCode"
+            name="meetingAccessCode"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="meetingLink">Zoom meeting link</label>
+          <input
+            type="url"
+            id="meetingLink"
+            name="meetingLink"
+            placeholder="https://us05web.zoom.us/j/123456789?pwd=..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="meetingPasscode">Meeting passcode (if any)</label>
+          <input
+            type="text"
+            id="meetingPasscode"
+            name="meetingPasscode"
+            autocomplete="off"
+          />
+        </div>
+
+        <button
+          type="button"
+          id="sendBotBtn"
+          class="btn btn-dummy"
+          aria-disabled="true"
+        >
+          Send Compliance Recorder
+        </button>
+        <div id="sendBotNotice" class="inline-notice hidden" role="status"></div>
+      </form>
+
+      <p class="note-text">
+        After step 2, start or join the meeting signed in to the Zoom account you connected.
+        Compliance Recorder joins within about a minute and appears as "Compliance Recorder". It
+        leaves when the meeting ends (or after 60 minutes).
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      Compliance Recorder &ndash; Contact:
+      <a href="mailto:c57680497+zoom@gmail.com">c57680497+zoom@gmail.com</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
